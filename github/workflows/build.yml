@@ -1,0 +1,24 @@
+name: Build Monke Runners APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Extract game files
+        run: |
+          unzip -o MonkeRunners_Godot_Starter.zip -d game
+
+      - name: Check project
+        run: |
+          find game -name project.godot
+          echo "Project files extracted"
+        
